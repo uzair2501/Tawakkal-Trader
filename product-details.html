@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | Tawakkal Traders</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1 class="logo"><a href="index.html">Tawakkal Trader</a></h1>
+
+        <div class="menu-toggle" onclick="toggleMenu()">&#8942;</div>
+
+        <nav class="navbar" id="navbar">
+            <ul>
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="products.html" >Products</a></li>
+                <li><a href="services.html" >Services</a></li>
+                <li><a href="about.html" >About</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2 id="product-title">Product Title</h2>
+        <p id="product-description">Product description will appear here.</p>
+        <img id="product-image" src="" alt="" style="width:100%; max-width:400px; margin-top:20px;">
+    </div>
+    <div class="product-3d-wrapper">
+    <div class="product-3d-card" id="product-card">
+        <img id="main-image" src="" alt="">
+    </div>
+</div>
+
+    <div id="thumb-container" class="thumbs"></div>
+</div>
+</section>
+
+<section class="cta">
+    <div class="icons">
+        <ul>
+            <li class="wp"><a href="https://wa.me/923182791799?text=Hello%20I%20need%20information" target="_blank"><i class="fa-brands fa-whatsapp">Chat On Whatsapp </i></a></li>
+        </ul>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 Tawakkal Trader. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // 30 Products Data
+const products = {
+    1: { 
+    title: "Hand Lifter Wheel",
+    description: "Used For Hand Lifter",
+    images: [
+        "images/product1.png",
+        "images/product1_1.png",
+        "images/product1_2.png"
+    ]
+},
+    2: { 
+    title: "M.C Nylon Braket",
+    description: "M.C Nylon",
+    images: [
+        "images/product2.png",
+        "images/product2_1.png"
+    ]
+},
+    3: { 
+    title: "Ship  Marine Pully",
+    description: "Used For Pushing Ropes",
+    images: [
+        "images/product3.png",
+        "images/product3_1.png",
+        "images/product3_2.png",
+        "images/product3_3.png",
+        "images/product3_4.png",
+        "images/product3_5.png"
+    ]
+},
+    4 : { 
+    title: "Aero Water Plant Set",
+    description: "",
+    images: [
+        "images/product4.png",
+        "images/product4_1.png",
+        "images/product4_2.png",
+        "images/product4_3.png",
+        "images/product4_4.png",
+        "images/product4_5.png"
+        
+    ]
+},
+    5 : { 
+    title: "Frame Guide Set",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product5.png",
+        "images/product5_1.png",
+        "images/product5_2.png",
+        "images/product5_3.png"
+    ]
+},
+    6 : { 
+    title: "#9 Frame Guide Small",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product6.png" 
+    ]
+},
+    7 : { 
+    title: "#10 Harnes Guide",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product7.png",
+        "images/product7_1.png",
+        "images/product7_2.png",
+        "images/product7_3.png",
+        "images/product7_4.png",
+        "images/product7_5.png",
+        "images/product7_6.png"
+    ]
+},
+    8 : { 
+    title: "#10 Harnes Guide Small",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product8.png",
+        "images/product8_1.png",
+        "images/product8_2.png",
+        "images/product8_3.png",
+        "images/product8_4.png",
+        "images/product8_5.png",
+        "images/product8_6.png",
+        "images/product8_7.png",
+        "images/product8_8.png",
+        "images/product8_9.png",
+        "images/product8_10.png"
+    ]
+},
+    9 : { 
+    title: "#8 M.C Nylon Loom Part",
+    description: "M.C Nylon",
+    images: [
+        "images/product9.png",
+        "images/product9_1.png",
+        "images/product9_2.png",
+        "images/product9_3.png",
+        "images/product9_4.png",
+        "images/product9_5.png",
+        "images/product9_6.png"
+    ]
+},
+    10 : { 
+    title: "#6 Harnes Guide",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product10.png",
+        "images/product10_1.png",
+        "images/product10_2.png"
+    ]
+},
+    11 : { 
+    title: "#18 Harnes Guide",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product11.png",
+        "images/product11_1.png",
+        "images/product11_2.png",
+        "images/product11_3.png",
+        "images/product11_4.png"
+    ]
+},
+    12 : { 
+    title: "#10 M.C Nylon Loom part",
+    description: "For Shutter Lace Loom",
+    images: [
+        "images/product12.png",
+        "images/product12_1.png",
+    ]
+},
+    13 : { 
+    title: "#8 M.C Nylon Loom part",
+    description: "Loom Part",
+    images: [
+        "images/product13.png",
+        "images/product13_1.png",
+        "images/product13_2.png",
+        "images/product13_3.png",
+        "images/product13_4.png"
+    ]
+},
+    14 : { 
+    title: "#8 M.C Nylon Loom part",
+    description: "#8 M.C Nylon Loom part",
+    images: [
+        "images/product14.png",
+        "images/product14_1.png",
+        "images/product14_2.png",
+        "images/product14_3.png",
+    ]
+},
+    15 : { 
+    title: "Mehrab Bush",
+    description: "Loom Part",
+    images: [
+        "images/product15.png",
+        "images/product15_1.png",
+        "images/product15_2.png",
+        "images/product15_3.png",
+        "images/product15_4.png",
+        "images/product15_5.png",
+        "images/product15_6.png"
+    ]
+},
+    16 : { 
+    title: "Marbel Cutting Gauge .",
+    description: "Available In Every Size And You Can Customize It As You Want",
+    images: [
+        "images/product16.png",
+        "images/product16_1.png",
+        "images/product16_2.png",
+        "images/product16_3.png",
+        "images/product16_4.png",
+        "images/product16_5.png",
+        "images/product16_6.png"
+    ]
+},
+    17 : { 
+    title: "Braket",
+    description: "M.C Nylon braket",
+    images: [
+        "images/product17.png",
+        "images/product17_1.png"
+    ]
+},
+    18 : { 
+    title: "#6 Loom Part",
+    description: "M.C Nylon",
+    images: [
+        "images/product18.png",
+        "images/product18_1.png",
+        "images/product18_2.png",
+        "images/product18_3.png",
+        "images/product18_4.png",
+    ]
+}, 
+    19 : { 
+    title: "#16 Loom part",
+    description: "M.C Nylon.",
+    images: [
+        "images/product19.png",
+        "images/product19_1.png",
+        "images/product19_2.png",
+        "images/product19_3.png",
+        "images/product19_4.png",
+        "images/product19_5.png"
+    ]
+}, 
+    20 : { 
+    title: "M.C NYLON COUPLING",
+    description: "M.C Nylon.",
+    images: [
+        "images/product20.png"
+    ]
+}, 
+    21 : { 
+    title: "M.C Nylon Gear",
+    description: "Customize As You Want",
+    images: [
+        "images/product21.png",
+        "images/product21_1.png",
+        "images/product21_2.png",
+        "images/product21_3.jpegj"
+    ]
+},
+    22 : { 
+    title: "Nylon Ring",
+    description: "You Can Customize In Every Size",
+    images: [
+        "images/product22.png",
+        "images/product22_1.png",
+        "images/product22_2.png"
+    ]
+}, 
+    23 : { 
+    title: "TEFLON GAS KIT",
+    description: "Used For Multiples Works",
+    images: [
+        "images/product23.png",
+        "images/product23_1.png",
+        "images/product23_2.png",
+        "images/product23_3.png"
+    ]
+},
+    24 : { 
+    title: "Nylon Wear Pad / Sliding Pad",
+    description: "It helps reduce friction, noise, and damage between metal part",
+    images: [
+        "images/product24.png",
+        "images/product24_1.png",
+        "images/product24_2.png",
+        "images/product24_3.png",
+        "images/product24_4.png",
+        "images/product24_5.png",
+        "images/product24_2.1.png",
+        "images/product24_2.2.png",
+        "images/product24_2.3.png",
+        "images/product24_2.4.png"
+    ]
+},
+    25 : { 
+    title: "Cotton Fiber",
+    description: "Available in every size and thikness.",
+    images: [
+        "images/product25.png",
+        "images/product25_1.png",
+        "images/product25_2.png",
+        "images/product25_3.png"
+    ]
+},
+
+    26 : { 
+    title: "Bakilite Fiber Sheet",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product26.JPEG",
+        "images/product26_1.JPEG"
+    ]
+}, 
+    27 : { 
+    title: "Silicon Sheet",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product27.webp"
+    ]
+}, 
+    28 : { 
+    title: "Nylon Sheets And Rods",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product28.jpeg",
+        "images/product28_1.jpeg",
+        "images/product28_2.jpeg",
+        "images/product28_3.jpeg"
+    ]
+},
+    29 : { 
+    title: "P.U Rod",
+    description: "Available in all size and diameter",
+    images: [
+        "images/product29.jpeg"
+    ]
+},
+
+    30 : { 
+    title: "M.C Nylon Rod and sheet",
+    description: "Available in all size and diameter",
+    images: [
+        "images/product30.jpeg",
+        "images/product30_1.jpeg",
+        "images/product30_2.jpeg",
+        "images/product30_4.jpeg",
+        "images/product30_5.jpeg",
+        "images/product30_6.jpeg",
+        "images/product30_7.jpeg",
+        "images/product30_8.png",
+        "images/product30_9.jpeg",
+        "images/product30_10.jpeg",
+        "images/product30_11.jpeg"
+    ]
+},
+    31 : { 
+    title: "P.V.C Rod and sheet",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product31.png",
+        "images/product31_1.png",
+        "images/product31_2.jpg"
+    ]
+},
+    32 : { 
+    title: "Fiber Rods And sheets",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product32.png",
+        "images/product32_1.png",
+        "images/product32_2.png",
+        "images/product32_3.png",
+        "images/product32_4.jpeg"
+    ]
+},
+    33 : { 
+    title: "Carbon Teflon rods And sheets",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product33.png"
+    ]
+},
+    34 : { 
+    title: "Pure Teflon sheet",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product34_1.png",
+        "images/product34_3.png",
+        "images/product34_5.jpeg",
+        "images/product34_6.jpeg"
+    ]
+},
+    35 : { 
+    title: "Compresser seals",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product35.png",
+        "images/product35_1.png",
+        "images/product35_2.png",
+        "images/product35_3.png",
+        "images/product35_4.png",
+        "images/product35_5.png",
+        "images/product35_6.png"
+    ]
+},
+    36 : { 
+    title: "POM Rods And Sheets",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product36.webp",
+        "images/product36_1.webp",
+        "images/product36_2.png",
+        "images/product36_3.png",
+        "images/product36_4.png",
+        
+    ]
+},
+    37 : { 
+    title: "Teflon Rod.",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product37.jpg",
+        "images/product37_1.webp"
+    ]
+},
+    38 : { 
+    title: "Glass Fiber Rod And Sheet.",
+    description: "Available in all size and thikness",
+    images: [
+        "images/product38.webp",
+        "images/product38_1.webp"
+    ]
+},
+    39 : { 
+    title: "Lift Guide",
+    description: "Lift Guide",
+    images: [
+        "images/product39.png",
+        "images/product39_1.png",
+        "images/product39_2.png"
+    ]
+},
+    40 : { 
+    title: "#18 Frame guide",
+    description: "Shuttle lace loom part",
+    images: [
+        "images/product40.png",
+        "images/product40_1.png",
+        "images/product40_2.png",
+        "images/product40_3.png",
+        "images/product40_4.png"
+    ]
+},
+    41 : { 
+    title: "M.C Nylon",
+    description: "Loom part",
+    images: [
+        "images/product41.png",
+        "images/product41_1.png",
+        "images/product41_2.png"
+    ]
+},
+    42 : { 
+    title: "M.C Nylon",
+    description: "Loom part",
+    images: [
+        "images/product42.png",
+        "images/product42_1.png"
+    ]
+},
+};
+
+
+// Get product ID from URL
+const params = new URLSearchParams(window.location.search);
+const productId = params.get("product");
+
+// Load product data 
+if (products[productId]) {
+    document.getElementById("product-title").textContent = products[productId].title;
+    document.getElementById("product-description").textContent = products[productId].description;
+    document.getElementById("product-image").src = products[productId].image;
+} else {
+    document.getElementById("product-title").textContent = "Product Not Found";
+    document.getElementById("product-description").textContent = "Sorry, the product you are looking for does not exist.";
+}
+
+if (products[productId]) {
+
+    const product = products[productId];
+
+    document.getElementById("product-title").textContent = product.title;
+    document.getElementById("product-description").textContent = product.description;
+
+    const mainImage = document.getElementById("main-image");
+    const thumbContainer = document.getElementById("thumb-container");
+
+    // Set first image
+    mainImage.src = product.images[0];
+
+    // Clear thumbnails
+    thumbContainer.innerHTML = "";
+
+    // Create thumbnail images
+    product.images.forEach(img => {
+        const thumb = document.createElement("img");
+        thumb.src = img;
+
+        thumb.onclick = function() {
+            mainImage.src = img;
+        };
+
+        thumbContainer.appendChild(thumb);
+    });
+
+} else {
+    document.getElementById("product-title").textContent = "Product Not Found";
+    document.getElementById("product-description").textContent = "Sorry, the product you are looking for does not exist.";
+}
+
+// const card = document.getElementById("product-card");
+
+// let isDragging = false;
+// let startX, startY;
+// let rotateX = 0;
+// let rotateY = 0;
+
+// card.addEventListener("mousedown", (e) => {
+//     isDragging = true;
+//     startX = e.clientX;
+//     startY = e.clientY;
+// });
+
+// document.addEventListener("mousemove", (e) => {
+//     if (!isDragging) return;
+
+//     const deltaX = e.clientX - startX;
+//     const deltaY = e.clientY - startY;
+
+//     rotateY += deltaX * 0.3;
+//     rotateX -= deltaY * 0.3;
+
+//     card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+//     startX = e.clientX;
+//     startY = e.clientY;
+// });
+
+// document.addEventListener("mouseup", () => {
+//     isDragging = false;
+// });
+
+</script>
+
+</body>
+</html>
